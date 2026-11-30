@@ -644,6 +644,50 @@ h1, h2, h3 {
   margin-top: 0.75rem;
 }
 
+/* The "Already applied?" line with its button. */
+.apply-jump {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+.apply-note + .apply-jump {
+  margin-top: 1.5rem;
+}
+.apply-jump .button {
+  padding: 0.55rem 1.2rem;
+  font-size: 0.95rem;
+}
+
+/* THE INTERVIEWS SECTION */
+.section-interviews {
+  border-top: 1px solid var(--line);
+}
+.interview-days {
+  margin-top: 1.5rem;
+}
+
+/* The boxed note about booking confirmations. */
+.heads-up {
+  max-width: 46rem;
+  margin-top: 2rem;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border: 2px solid var(--green-dark);
+  border-radius: var(--radius);
+  color: var(--text-soft);
+  overflow-wrap: anywhere;        /* lets the long Instagram name wrap on phones */
+}
+.heads-up .eyebrow {
+  margin-bottom: 0.75rem;
+}
+.heads-up-title {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  letter-spacing: -0.025em;
+}
+.heads-up-title ~ p {
+  margin: 0.9rem 0 0;
+}
+
 /* The position cards: one column on phones, two on wider screens. */
 .role-grid {
   display: grid;
@@ -1031,6 +1075,11 @@ h1, h2, h3 {
   .button-row .button {
     flex: 1 1 100%;
     text-align: center;
+  }
+
+  /* Less padding in the key fact tiles so dates have more room. */
+  .fact {
+    padding: 1rem;
   }
 
   /* Slightly smaller date badge so the event text has more room. */
