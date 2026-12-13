@@ -299,7 +299,7 @@
       return name.split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join("").toUpperCase();
     }
 
-    root.innerHTML = (window.WAIS_PEOPLE || []).map(function (p) {
+    function card(p) {
       var name = (p.name || "").trim();
       var avatar = p.photo
         ? '<img class="profile-photo" src="' + esc(p.photo) + '" alt="' + esc(name || p.role) + '" loading="lazy">'
@@ -316,6 +316,21 @@
         (p.bio ? '<p class="profile-bio">' + esc(p.bio) + '</p>' : '') +
         (links ? '<div class="profile-links">' + links + '</div>' : '') +
         '</article>';
+    }
+
+    // Group the cards by team, keeping the order teams first appear in.
+    var teams = [], byTeam = {};
+    (window.WAIS_PEOPLE || []).forEach(function (p) {
+      var team = (p.team || "The committee").trim();
+      if (!byTeam[team]) { byTeam[team] = []; teams.push(team); }
+      byTeam[team].push(p);
+    });
+
+    root.innerHTML = teams.map(function (team) {
+      return '<section class="profile-team">' +
+        '<h2 class="about-subtitle">' + esc(team) + '</h2>' +
+        '<div class="profile-grid">' + byTeam[team].map(card).join("") + '</div>' +
+        '</section>';
     }).join("");
   }
 

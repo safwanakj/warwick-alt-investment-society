@@ -715,6 +715,11 @@ button.glossary-chip {
   background: var(--green-dark);
 }
 
+/* One block per team, each with its own heading. */
+.profile-team {
+  margin-top: 4.5rem;
+}
+
 /* THE PROFILE CARDS: one column on phones, two on tablets, three on computers. */
 .profile-grid {
   display: grid;
