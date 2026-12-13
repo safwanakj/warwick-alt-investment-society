@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- WARWICK ALTERNATIVE INVESTMENT SOCIETY | events.html
-     Each page of the site is its own file (index, about, events, apply,
-     follow, contact). They all share styles.css for the look. The nav bar and
+     Each page of the site is its own file (index, about, events, people,
+     newsletter, follow, contact). They all share styles.css for the look. The nav bar and
      footer are the same on every page: if you change one, change it in every file. -->
 <html lang="en-GB">
 
@@ -46,7 +46,8 @@
       <ul class="nav-links">
         <li><a href="about.html">About</a></li>
         <li><a class="active" href="events.html" aria-current="page">Events</a></li>
-        <li><a href="apply.html">Apply</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="newsletter.html">Newsletter</a></li>
         <li><a href="follow.html">Follow</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -62,20 +63,42 @@
         <a class="button button-outline button-back" href="index.html"><span aria-hidden="true">&larr;</span> Back to home</a>
         <p class="eyebrow">Events</p>
         <h1 class="section-title">What's coming up.</h1>
-        <p class="section-intro">We're putting our first programme together now. Here's what to expect. Dates, speakers and venues will be announced here and on our Instagram as soon as they're confirmed.</p>
+        <p class="section-intro">Our calendar of talks, networking sessions and insight days. Dates are added here, and on our Instagram, as soon as they're confirmed.</p>
       </div>
     </section>
 
     <!-- ====================================================================
-         EVENTS
-         Our programme is still being planned, so the cards below describe the
-         TYPES of event to expect, each with its date "to be announced" (TBA).
+         CALENDAR AND UPCOMING EVENTS
+         Both are built from data/events.js. To add an event, edit that file,
+         not this one.
          ==================================================================== -->
-    <section id="events" class="section">
+    <section id="calendar-section" class="section">
+      <div class="container">
+        <div class="calendar-layout">
+          <div id="calendar" class="calendar">
+            <noscript><p class="empty-note">Turn on JavaScript to see the calendar.</p></noscript>
+          </div>
+          <aside id="calendar-details" class="calendar-details" aria-live="polite"></aside>
+        </div>
+
+        <h2 class="about-subtitle about-subtitle-spaced">Upcoming events</h2>
+        <div id="upcoming-list" class="events-list events-upcoming"></div>
+      </div>
+    </section>
+
+
+    <!-- ====================================================================
+         WHAT TO EXPECT
+         The TYPES of event we run, each with its date "to be announced"
+         (TBA). Real, dated events go in data/events.js instead.
+         ==================================================================== -->
+    <section id="events" class="section section-divided">
       <div class="container">
 
-        <!-- The status label. Delete it once real dates are listed. -->
-        <p class="status-pill"><span class="status-dot" aria-hidden="true"></span>Programme in development</p>
+        <h2 class="about-subtitle">What to expect</h2>
+
+        <!-- The status label. -->
+        <p class="status-pill status-spaced"><span class="status-dot" aria-hidden="true"></span>Programme in development</p>
 
         <!-- ================================================================
              HOW TO ADD, EDIT OR REMOVE AN EVENT
@@ -191,6 +214,11 @@
       </div>
     </div>
   </footer>
+
+  <!-- The interactive parts of the site (see script.js). Content files
+       from the data folder load first. -->
+  <script src="data/events.js"></script>
+  <script src="script.js"></script>
 
 </body>
 </html>

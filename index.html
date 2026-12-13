@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- WARWICK ALTERNATIVE INVESTMENT SOCIETY | index.html
-     Each page of the site is its own file (index, about, events, apply,
-     follow, contact). They all share styles.css for the look. The nav bar and
+     Each page of the site is its own file (index, about, events, people,
+     newsletter, follow, contact). They all share styles.css for the look. The nav bar and
      footer are the same on every page: if you change one, change it in every file. -->
 <html lang="en-GB">
 
@@ -45,7 +45,8 @@
       <ul class="nav-links">
         <li><a href="about.html">About</a></li>
         <li><a href="events.html">Events</a></li>
-        <li><a href="apply.html">Apply</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="newsletter.html">Newsletter</a></li>
         <li><a href="follow.html">Follow</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
@@ -62,6 +63,10 @@
     <section id="home" class="hero">
       <div class="container">
 
+        <!-- A short notice above the headline. Delete this line when it is
+             no longer needed. -->
+        <p class="notice">Exec applications are now closed. Thank you to everyone who applied!</p>
+
         <!-- The small label above the headline. -->
         <p class="eyebrow">Warwick Alternative Investment Society</p>
 
@@ -74,10 +79,10 @@
         <p class="hero-text">Specialist speakers, networking and firm visits that open up the corners of finance most students never hear about.</p>
 
         <!-- The two buttons. The first goes to the About page. The second goes to the
-             exec applications page. -->
+             People page. -->
         <div class="button-row">
           <a class="button button-solid" href="about.html">What we do</a>
-          <a class="button button-outline" href="apply.html">Apply for an exec position</a>
+          <a class="button button-outline" href="people.html">Meet the team</a>
         </div>
 
       </div>
@@ -132,6 +137,10 @@
       </div>
     </div>
   </footer>
+
+  <!-- The interactive parts of the site (see script.js). Content files
+       from the data folder load first. -->
+  <script src="script.js"></script>
 
 </body>
 </html>
