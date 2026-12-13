@@ -31,7 +31,7 @@ window.WAIS_PEOPLE = [
     course: "",
     bio: "",
     photo: "",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/finn-coleman-561264252/",
     email: "finn.coleman@warwick.ac.uk"
   },
 
@@ -41,7 +41,7 @@ window.WAIS_PEOPLE = [
     course: "",
     bio: "",
     photo: "",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/safjamil",
     email: "safwan.jamil@warwick.ac.uk"
   },
 
@@ -51,7 +51,7 @@ window.WAIS_PEOPLE = [
     course: "",
     bio: "",
     photo: "",
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/morgan-ambrose/",
     email: "morgan.ambrose@warwick.ac.uk"
   },
 
