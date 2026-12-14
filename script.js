@@ -10,6 +10,9 @@
      4. Substack feed                       (newsletter.html)
      5. Research library                    (newsletter.html)
      6. A sentence that lights up           (events.html)
+     7. The moving chart                    (index.html)
+     8. Scroll animations                   (every page)
+     9. The menu button on phones           (every page)
 
    You shouldn't need to edit this file. The CONTENT (events, people, photos,
    articles) lives in the files in the data folder, which explain themselves.
@@ -510,10 +513,258 @@
   }
 
 
+  /* ==========================================================================
+     7. THE MOVING CHART on the home page
+     A slow candlestick chart with a J-curve drawing itself over the top. It
+     stops when it is off screen or paused, and is a still picture for people
+     who prefer less motion.
+     ========================================================================== */
+  function initHeroChart() {
+    var canvas = document.querySelector(".hero-chart");
+    if (!canvas) return;
+    var hero = canvas.parentNode, ctx = canvas.getContext("2d"), button = hero.querySelector(".hero-pause");
+    var w = 0, h = 0, t = reduceMotion ? 22 : 0, last = 0, paused = false, seen = true;
+
+    // WHERE THE ARTWORK MAY GO: beside the headline on a computer, above the
+    // words on a phone. Measured from the page, so it never sits on the text.
+    var area = {}, wide = true;
+    function setup() {
+      wide = w > 820;
+      var left = canvas.getBoundingClientRect().left, notice = hero.querySelector(".notice"), right = 0;
+      hero.querySelectorAll(".hero-title .line > span").forEach(function (line) {
+        var r = document.createRange(); r.selectNodeContents(line);
+        right = Math.max(right, r.getBoundingClientRect().right - left);
+      });
+      area = wide
+        ? { left: right + w * 0.02, right: w - Math.min(64, w * 0.045), top: 12, bottom: hero.querySelector(".cover-lines").offsetTop - 24, words: right }
+        : { left: Math.max(20, w * 0.045), right: w - Math.max(20, w * 0.045), top: Math.min(6, notice.offsetTop - 106), bottom: notice.offsetTop - 16, words: notice.offsetTop };
+      area.w = area.right - area.left; area.h = area.bottom - area.top;
+    }
+    function copper(a) { return "rgba(255,156,126," + Math.max(0, Math.min(1, a)).toFixed(3) + ")"; }
+    function ease(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+    function label(text, x, y, a, align) {
+      ctx.font = "600 " + (wide ? 14 : 11) + "px Manrope, sans-serif";
+      ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+      if (a < 0.01) return;
+      ctx.save(); ctx.globalAlpha = Math.min(1, a * 1.4);      // a small clear space round the word
+      ctx.lineWidth = 7; ctx.lineJoin = "round"; ctx.strokeStyle = "#01261A"; ctx.strokeText(text, x, y); ctx.restore();
+      ctx.fillStyle = copper(a); ctx.fillText(text, x, y);
+    }
+    // ----------------------------------------------------------------------
+    // THE CHART: a slow "live" candlestick chart with the private equity
+    // J-curve drawn over the top. A fund costs money in its early years, then
+    // climbs as its companies are sold. Every price here is made up by the
+    // sums below: it is an illustration, not real market data.
+    // ----------------------------------------------------------------------
+    var START = 542;               // where in the made-up market to begin (a rising stretch)
+    var EACH = 5;                  // seconds before a new candle starts
+    var TICKS = 8;                 // how many times the price moves within one candle
+    var LOOP = 36;                 // seconds: the J-curve draws for 14, rests, fades, starts again
+    var AVERAGE = 7;               // candles in the moving average
+    var MUTED = "125,156,141";     // falling candles: a soft grey-green
+    var PALE = "214,228,219";      // the moving average
+
+    // The same number always gives the same "random" answer, from 0 to 1.
+    function chance(n) { var x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }
+    function trend(i) { return 100 + i * 0.12; }
+    function closeAt(i) { return trend(i) + 5.2 * Math.sin(i * 0.23) + 3 * Math.sin(i * 0.091 + 1) + (chance(i) - 0.5) * 5; }
+    function candle(i) {
+      var o = closeAt(i - 1), c = closeAt(i);
+      return { o: o, c: c, hi: Math.max(o, c) + chance(i + 0.3) * 1.9, lo: Math.min(o, c) - chance(i + 0.6) * 1.9, vol: 0.25 + 0.45 * chance(i + 0.8) + Math.min(0.3, Math.abs(c - o) * 0.06) };
+    }
+    // The newest candle, still forming. It moves in small steps, like a ticker.
+    function forming(i, part) {
+      var full = candle(i), k = Math.floor(part * TICKS), slide = ease((part * TICKS - k) / 0.45);
+      function step(n) {
+        if (n <= 0) return full.o;
+        if (n >= TICKS) return full.c;
+        return full.o + (full.c - full.o) * n / TICKS + (chance(i * 9 + n) - 0.42) * 2.2;
+      }
+      var now = { o: full.o, hi: full.o, lo: full.o, vol: full.vol * (0.1 + 0.9 * part) };
+      for (var n = 0; n <= k; n++) { now.hi = Math.max(now.hi, step(n)); now.lo = Math.min(now.lo, step(n)); }
+      now.c = step(k) + (step(k + 1) - step(k)) * slide;
+      now.hi = Math.max(now.hi, now.c); now.lo = Math.min(now.lo, now.c);
+      return now;
+    }
+
+    // The J-curve, as points: how far along, how high (0 is break-even), and
+    // how steep. It is joined up smoothly between them.
+    var SHAPE = [[0, 0, -2.3], [0.2, -0.27, 0], [0.42, 0, 1.65], [1, 0.66, 0.62]];
+    function J(x) {
+      for (var i = 0; i < 2 && x > SHAPE[i + 1][0]; i++) {}
+      var a = SHAPE[i], b = SHAPE[i + 1], d = b[0] - a[0], s = (x - a[0]) / d, q = s * s, c = q * s;
+      return (2 * c - 3 * q + 1) * a[1] + (c - 2 * q + s) * d * a[2] + (3 * q - 2 * c) * b[1] + (c - q) * d * b[2];
+    }
+
+    function draw(ctx, w, h, t) {
+      var x0 = area.left, x1 = area.right - (wide ? 50 : 38), y0 = area.top + (wide ? 12 : 0), y2 = area.bottom;
+      var strip = (y2 - y0) * (wide ? 0.11 : 0.15), y1 = y2 - strip - (wide ? 16 : 7), H = y1 - y0;
+      var pitch = wide ? Math.max(19, Math.min(25, (x1 - x0) / 27)) : (w > 480 ? 21 : 13), body = Math.round(pitch * 0.56);
+      var pos = START + t / EACH, newest = Math.floor(pos), part = pos - newest, first = newest - Math.ceil((x1 - x0) / pitch) - 1;
+      var middle = trend(pos) - 0.5, span = wide ? 36 : 27, i, k;
+      function X(n) { return x1 - body / 2 - 3 - (pos - n) * pitch; }
+      function Y(p) { return y0 + H * (0.5 - (p - middle) / span); }
+      function get(n) { return n === newest ? forming(n, part) : candle(n); }
+      var live = get(newest), tagY = Y(live.c);
+      ctx.clearRect(0, 0, w, h); ctx.lineJoin = "round"; ctx.lineCap = "butt";
+
+      // THE GRID AND PRICE AXIS
+      var gap = H > 180 ? 5 : 10, small = wide ? 12 : 10.5;
+      ctx.font = "500 " + small + "px Manrope, sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.lineWidth = 0.7;
+      for (var p = Math.ceil((middle - span / 2) / gap) * gap; p <= middle + span / 2; p += gap) {
+        var gy = Y(p), edge = ease(Math.min(gy - y0, y1 - gy) / 14);      // labels soften as they slide off
+        ctx.strokeStyle = copper(0.15 * edge); ctx.beginPath(); ctx.moveTo(x0, gy); ctx.lineTo(x1 + 5, gy); ctx.stroke();
+        var clear = ease((Math.abs(gy - tagY) - small * 0.9) / 8);       // and make room for the price tag
+        ctx.fillStyle = copper(0.62 * edge * clear); ctx.fillText(p.toFixed(0), x1 + 11, gy);
+      }
+      ctx.strokeStyle = copper(0.3); ctx.beginPath(); ctx.moveTo(x1, y0); ctx.lineTo(x1, y2); ctx.moveTo(x0, y2); ctx.lineTo(x1, y2); ctx.stroke();
+
+      // Everything that scrolls stays inside the chart.
+      ctx.save(); ctx.beginPath(); ctx.rect(x0, y0 - 8, x1 - x0, y2 - y0 + 8); ctx.clip();
+      ctx.strokeStyle = copper(0.11); ctx.beginPath();
+      for (i = Math.ceil(first / 6) * 6; i <= newest; i += 6) { ctx.moveTo(X(i), y0); ctx.lineTo(X(i), y2); }
+      ctx.stroke();
+
+      // THE CANDLES AND VOLUME: rising = copper outline, falling = muted and filled
+      for (i = first; i <= newest; i++) {
+        var c = get(i), up = c.c >= c.o, cx = X(i), top = Y(Math.max(c.o, c.c)), low = Math.max(top + 1.5, Y(Math.min(c.o, c.c)));
+        var tone = up ? "255,156,126" : MUTED;
+        ctx.strokeStyle = "rgba(" + tone + "," + (up ? 0.8 : 0.85) + ")"; ctx.lineWidth = wide ? 1.1 : 1;
+        ctx.beginPath(); ctx.moveTo(cx, Y(c.hi)); ctx.lineTo(cx, top); ctx.moveTo(cx, low); ctx.lineTo(cx, Y(c.lo)); ctx.stroke();
+        ctx.beginPath(); ctx.rect(cx - body / 2, top, body, low - top);
+        ctx.fillStyle = up ? "#01261A" : "rgba(" + MUTED + ",0.5)"; ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "rgba(" + tone + "," + (up ? 0.42 : 0.36) + ")";
+        ctx.fillRect(cx - body * 0.3, y2 - strip * c.vol, body * 0.6, strip * c.vol);
+      }
+
+      // THE MOVING AVERAGE
+      ctx.beginPath();
+      for (i = first - 1; i <= newest; i++) {
+        var sum = i === newest ? live.c : closeAt(i);
+        for (k = 1; k < AVERAGE; k++) sum += closeAt(i - k);
+        if (i < first) ctx.moveTo(X(i), Y(sum / AVERAGE)); else ctx.lineTo(X(i), Y(sum / AVERAGE));
+      }
+      ctx.strokeStyle = "rgba(" + PALE + ",0.6)"; ctx.lineWidth = wide ? 1.3 : 1.1; ctx.stroke();
+      ctx.restore();
+
+      // Says plainly that this is not real market data.
+      label("Illustrative", x0 + 8, y0 + (wide ? 14 : 8), 0.75);
+
+      // THE LATEST PRICE: a dotted line across, and a tag on the axis
+      ctx.setLineDash([2, 4]); ctx.strokeStyle = copper(0.5); ctx.lineWidth = 0.9;
+      ctx.beginPath(); ctx.moveTo(x0, tagY); ctx.lineTo(x1, tagY); ctx.stroke(); ctx.setLineDash([]);
+
+      // THE J-CURVE, the main line. A dark edge lifts it off the candles.
+      var now = t % LOOP, drawn = ease(now / 14), gone = ease((LOOP - now) / 3), zero = y0 + H * 0.7, N = wide ? 160 : 100;
+      var end = x1 - (wide ? 10 : 6);
+      function JX(s) { return x0 + (end - x0) * s; }
+      function JY(s) { return zero - J(s) * H; }
+      if (wide && end - x0 > 480) {
+        label("Capital invested", JX(0.2), zero + H * 0.11, 0.85 * gone * ease((drawn - 0.2) / 0.15), "center");
+        label("Capital returned", JX(0.8), zero + H * 0.2, 0.85 * gone * ease((drawn - 0.65) / 0.15), "center");
+      }
+      ctx.lineCap = "round"; ctx.beginPath();
+      for (i = 0; i <= N; i++) { var s = i / N * drawn; if (i) ctx.lineTo(JX(s), JY(s)); else ctx.moveTo(JX(s), JY(s)); }
+      ctx.globalAlpha = gone;
+      ctx.strokeStyle = "#01261A"; ctx.lineWidth = wide ? 5.5 : 4; ctx.stroke();
+      ctx.strokeStyle = copper(1); ctx.lineWidth = wide ? 2.8 : 2.1; ctx.stroke();
+      ctx.beginPath(); ctx.arc(JX(drawn), JY(drawn), wide ? 4.5 : 3.2, 0, 7); ctx.fillStyle = copper(1); ctx.fill();
+      ctx.beginPath(); ctx.arc(JX(drawn), JY(drawn), wide ? 10 : 7, 0, 7); ctx.strokeStyle = copper(0.45); ctx.lineWidth = 0.9; ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // The tag goes on last, so nothing crosses it.
+      var tall = wide ? 22 : 17;
+      ctx.fillStyle = copper(1); ctx.beginPath();
+      ctx.moveTo(x1 + 1, tagY); ctx.lineTo(x1 + 7, tagY - tall / 2); ctx.lineTo(area.right, tagY - tall / 2); ctx.lineTo(area.right, tagY + tall / 2); ctx.lineTo(x1 + 7, tagY + tall / 2); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#01261A"; ctx.font = "700 " + small + "px Manrope, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(live.c.toFixed(1), (x1 + 6 + area.right) / 2, tagY + 0.5);
+    }
+
+    function size() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      setup();
+      draw(ctx, w, h, t);
+    }
+    function loop(now) {
+      requestAnimationFrame(loop);
+      if (now - last < 32) return;                       // about 30 pictures a second
+      var step = Math.min((now - last) / 1000, 0.1); last = now;
+      if (paused || !seen) return;
+      t += step; draw(ctx, w, h, t);
+    }
+    new ResizeObserver(size).observe(canvas);
+    if (document.fonts) document.fonts.ready.then(size);  // measure again once the fonts arrive
+    size();
+    if (!reduceMotion) {
+      new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(canvas);
+      requestAnimationFrame(loop);
+    }
+    button.addEventListener("click", function () {
+      paused = !paused;
+      button.setAttribute("aria-pressed", paused);
+    });
+  }
+
+
+  /* ==========================================================================
+     8. SCROLL ANIMATIONS
+     Headings, rows and cards rise gently into place as they reach the screen.
+     To leave something out, remove its name from the list below.
+     ========================================================================== */
+  function initReveal() {
+    if (reduceMotion || !window.IntersectionObserver) return;
+    var things = document.querySelectorAll(
+      ".section .eyebrow, .section .section-title, .section .section-intro, .about-subtitle, .about-text, " +
+      ".glossary-jump, .pillar, .topic-list li, .glossary-list > div, .carousel, .profile-card, .library, .feed, " +
+      ".instagram-feed, .section .button-row, .cta-text, .ev-heading, .status-pill, .events-list .event, " +
+      "#upcoming-list .empty-note, .ev-close-title, .social-card, .contact-list li");
+    var watcher = new IntersectionObserver(function (entries) {
+      var order = 0;
+      entries.forEach(function (entry) {
+        // Show it once it is on screen, or if the visitor has jumped past it.
+        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+        entry.target.style.setProperty("--wait", Math.min(order++, 5) * 0.07 + "s");   // neighbours follow one another
+        entry.target.classList.add("is-in");
+        watcher.unobserve(entry.target);
+        // Tidy up afterwards, so hover effects keep their own timing.
+        setTimeout(function () { entry.target.classList.remove("reveal", "is-in"); }, 1500);
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    things.forEach(function (el) { el.classList.add("reveal"); watcher.observe(el); });
+  }
+
+
+  /* ==========================================================================
+     9. THE MENU BUTTON on phones
+     ========================================================================== */
+  function initMenu() {
+    var button = document.querySelector(".menu-button"), menu = document.getElementById("menu");
+    if (!button || !menu) return;
+    function show(open) {
+      menu.classList.toggle("is-open", open);
+      button.setAttribute("aria-expanded", open);
+      button.textContent = open ? "Close" : "Menu";
+    }
+    button.addEventListener("click", function () { show(!menu.classList.contains("is-open")); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && menu.classList.contains("is-open")) { show(false); button.focus(); }
+    });
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".nav")) show(false);
+    });
+  }
+
+
+  initMenu();
   initEvents();
   initCarousel();
   initProfiles();
   initSubstack();
   initLibrary();
   initLightWords();
+  initHeroChart();
+  initReveal();       // last, so it finds everything the parts above have built
 })();

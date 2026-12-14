@@ -15,18 +15,23 @@
   <!-- The short summary Google shows under the title in search results. -->
   <meta name="description" content="What alternative investments are, the main asset classes, and what Warwick Alternative Investment Society will cover in events, talks and sessions.">
 
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#01261A">
   <link rel="icon" href="images/logo.png" type="image/png">
 
-  <!-- FONT: these three lines load the "Manrope" font from Google Fonts (free).
-       If you delete them the site still works; it just uses a plain default font. -->
+  <!-- FONTS: these three lines load "Newsreader" (headlines) and "Manrope"
+       (everything else) from Google Fonts, free. Without them the site still
+       works; it just uses plain default fonts. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Newsreader:opsz,wght@6..72,300..600&display=swap" rel="stylesheet">
 
   <!-- Connects this page to styles.css, the file that controls the look.
        All files must stay in the same folder for this to work. -->
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Tells styles.css that JavaScript is on (used by the menu and the scroll
+       animations). -->
+  <script>document.documentElement.classList.add("js");</script>
 
   <!-- VISITOR STATS (GoatCounter). Counts page views anonymously, with no
        cookies. View the results at https://safwanakj.goatcounter.com -->
@@ -43,8 +48,9 @@
         <img class="brand-logo" src="images/logo.png" alt="Warwick Alternative Investment Society logo">
         <span class="brand-name">Warwick Alternative<br>Investment Society</span>
       </a>
-      <ul class="nav-links">
-        <li><a class="active" href="about.html" aria-current="page">About</a></li>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul class="nav-links" id="menu">
+        <li><a class="active" aria-current="page" href="about.html" aria-current="page">About</a></li>
         <li><a href="events.html">Events</a></li>
         <li><a href="people.html">People</a></li>
         <li><a href="newsletter.html">Newsletter</a></li>
@@ -57,7 +63,7 @@
 
   <main>
 
-    <!-- The light green band at the top of the page, with the button back home. -->
+    <!-- The top of the page, with the link back home. -->
     <section class="page-header">
       <div class="container">
         <a class="button button-outline button-back" href="index.html"><span aria-hidden="true">&larr;</span> Back to home</a>
@@ -83,7 +89,7 @@
 
         <!-- WHAT ARE ALTERNATIVE INVESTMENTS? -->
         <div class="about-block">
-          <h3 class="about-subtitle">What are alternative investments?</h3>
+          <h2 class="about-subtitle">What are alternative investments?</h2>
           <div class="about-text">
             <p>Most students meet finance through the traditional route: shares (equities), bonds and cash, and the investment banks and asset managers built around them. An <strong>alternative investment</strong> is anything that sits outside those three. That usually means assets that are not bought and sold on a public stock exchange every day, and strategies that do something different from simply buying and holding shares.</p>
             <p>Alternatives matter because of how big and how fast-growing they are. Pension funds, university endowments, sovereign wealth funds and family offices put large shares of their money into them, usually to diversify away from the ups and downs of public markets and to chase returns that traditional assets can't offer. They also employ a lot of people, in roles most graduates never hear about until they are already applying elsewhere.</p>
@@ -93,7 +99,7 @@
 
         <!-- WHAT ARE ALTERNATIVE ASSETS? (THE ASSET CLASSES) -->
         <div class="about-block">
-          <h3 class="about-subtitle">The asset classes</h3>
+          <h2 class="about-subtitle">The asset classes</h2>
           <div class="about-text">
             <p>"Alternative assets" is an umbrella term. Here are the main families we'll be exploring, from the well-established to the emerging.</p>
           </div>
@@ -164,7 +170,7 @@
 
         <!-- WHAT WE WILL COVER -->
         <div class="about-block">
-          <h3 class="about-subtitle">What we'll cover</h3>
+          <h2 class="about-subtitle">What we'll cover</h2>
           <div class="about-text">
             <p>We want every event to leave you knowing something you didn't before, and knowing someone you didn't before. Our programme will be built around:</p>
           </div>
@@ -205,7 +211,7 @@
              Each card is one "pillar" block. To add a fourth, copy a whole
              block (from its opening div to its closing div) and paste it
              below the last one. It will start a new row. -->
-        <h3 class="about-subtitle about-subtitle-spaced">How we'll do it</h3>
+        <h2 class="about-subtitle about-subtitle-spaced">How we'll do it</h2>
         <div class="pillars">
 
           <div class="pillar">
