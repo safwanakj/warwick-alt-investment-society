@@ -13,6 +13,7 @@
      7. The moving chart                    (index.html)
      8. Scroll animations                   (every page)
      9. The menu button on phones           (every page)
+    10. The vault of safe-deposit boxes     (about.html)
 
    You shouldn't need to edit this file. The CONTENT (events, people, photos,
    articles) lives in the files in the data folder, which explain themselves.
@@ -758,7 +759,38 @@
   }
 
 
+  /* ==========================================================================
+     10. THE VAULT on the About page
+     One safe-deposit box opens as another closes, every few seconds, so three
+     are open at a time. It stops when paused, off screen or behind another tab,
+     and stays still for people who prefer less motion.
+     ========================================================================== */
+  function initVault() {
+    var vault = document.querySelector(".vault");
+    if (!vault || reduceMotion) return;
+    var EVERY = 2600;                             // milliseconds between doors
+    var ORDER = [8, 3, 1, 5, 6, 2, 4, 0, 7];      // the order the boxes open in (0 is the first)
+    var boxes = vault.querySelectorAll(".vault-box"), button = vault.querySelector(".hero-pause");
+    var next = 3, paused = false, seen = true;    // the first three start open, in about.html
+
+    setInterval(function () {
+      if (paused || !seen || document.hidden) return;
+      boxes[ORDER[(next + ORDER.length - 3) % ORDER.length]].classList.remove("is-open");
+      boxes[ORDER[next]].classList.add("is-open");
+      next = (next + 1) % ORDER.length;
+    }, EVERY);
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(vault);
+    }
+    button.addEventListener("click", function () {
+      paused = !paused;
+      button.setAttribute("aria-pressed", paused);
+    });
+  }
+
+
   initMenu();
+  initVault();
   initEvents();
   initCarousel();
   initProfiles();

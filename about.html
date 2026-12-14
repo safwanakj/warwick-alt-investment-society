@@ -64,11 +64,29 @@
   <main>
 
     <!-- The top of the page, with the link back home. -->
-    <section class="page-header">
+    <section class="page-header page-header-about">
       <div class="container">
         <a class="button button-outline button-back" href="index.html"><span aria-hidden="true">&larr;</span> Back to home</a>
         <p class="eyebrow">About us</p>
         <h1 class="section-title">Finance has more doors than you think.</h1>
+
+        <!-- THE VAULT: a wall of safe-deposit boxes whose doors open in turn
+             (see script.js, part 10). Each box holds one asset class from the
+             list further down. It is decoration, so screen readers skip it. -->
+        <div class="vault">
+          <div class="vault-wall" aria-hidden="true">
+            <div class="vault-box"><span class="vault-name">Private equity</span><span class="vault-door"><i></i></span></div>
+            <div class="vault-box is-open"><span class="vault-name">Venture capital</span><span class="vault-door"><i></i></span></div>
+            <div class="vault-box"><span class="vault-name">Private credit</span><span class="vault-door"><i></i></span></div>
+            <div class="vault-box is-open"><span class="vault-name">Hedge funds</span><span class="vault-door"><i></i></span></div>
+            <div class="vault-box"><span class="vault-name">Real estate</span><span class="vault-door"><i></i></span></div>
+            <div class="vault-box"><span class="vault-name">Infrastructure</span><span class="vault-door"><i></i></span></div>
+            <div class="vault-box"><span class="vault-name">Commodities</span><span class="vault-door"><i></i></span></div>
+            <div class="vault-box"><span class="vault-name">Digital assets</span><span class="vault-door"><i></i></span></div>
+            <div class="vault-box is-open"><span class="vault-name">Art, wine and more</span><span class="vault-door"><i></i></span></div>
+          </div>
+          <button class="hero-pause" type="button" aria-label="Pause the vault doors" aria-pressed="false"><i></i></button>
+        </div>
       </div>
     </section>
 

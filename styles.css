@@ -705,6 +705,91 @@ h1, h2, h3 {
   color: var(--ink);
 }
 
+/* THE VAULT beside the headline: nine safe-deposit boxes. */
+.vault {
+  position: relative;
+  width: 100%;
+  max-width: 26rem;
+  margin-top: 2.5rem;
+}
+.vault-wall {
+  container-type: inline-size;    /* lets the names size themselves to the wall */
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: var(--radius);
+  counter-reset: box;
+}
+.vault-box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 4;
+  background: var(--accent);      /* the light inside the box */
+  counter-increment: box;
+}
+.vault-box.is-open {
+  z-index: 1;                     /* an open door swings in front of its neighbour */
+}
+.vault-name {
+  padding: 0 0.2em 0 0.5em;
+  font-family: var(--serif);
+  font-size: clamp(0.7rem, 4.4cqi, 1.35rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--bg);
+}
+.vault-door {
+  position: absolute;
+  inset: -1px;                    /* a hair bigger than the box, so no light leaks out */
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  transform: perspective(700px) rotateY(0deg);
+  transform-origin: left;         /* the hinge */
+}
+.vault-door::before {             /* a thin inner line, like a pressed metal panel */
+  content: "";
+  position: absolute;
+  inset: 8%;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.vault-door::after {              /* the box number */
+  content: "0" counter(box);
+  position: absolute;
+  top: 16%;
+  left: 14%;
+  font-size: clamp(0.7rem, 3cqi, 0.9rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent);
+}
+.vault-door i {                   /* the keyhole: a ring, with a slot in the middle */
+  position: absolute;
+  top: 50%;
+  right: 16%;
+  width: 22%;
+  aspect-ratio: 1;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: linear-gradient(var(--accent), var(--accent)) center / 2px 46% no-repeat;
+  transform: translateY(-50%);
+}
+.vault-box.is-open .vault-door {
+  transform: perspective(700px) rotateY(-102deg);
+}
+.vault-box.is-open .vault-door::after {
+  opacity: 0;                     /* the number is on the front, not the back */
+  transition: opacity 0.2s 0.9s;
+}
+.vault .hero-pause {
+  position: static;
+  margin: 0.25rem 0 0 auto;
+}
+
 /* Each themed chunk of the page. */
 .about-block {
   margin-top: clamp(4.5rem, 9vw, 8rem);
@@ -1592,6 +1677,17 @@ h1, h2, h3 {
   .page-header .section-intro {
     margin: 0 0 0.5rem;
   }
+  /* The About page: the vault stands beside the headline. */
+  .page-header-about .container {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .page-header-about .section-title {
+    align-self: start;
+  }
+  .page-header-about .vault {
+    justify-self: end;
+    margin: 0;
+  }
 
   /* About: each heading sits beside its text. */
   .about-block {
@@ -1715,6 +1811,17 @@ h1, h2, h3 {
     transform: none;
     transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--wait, 0s),
                 transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--wait, 0s);
+  }
+
+  /* The vault: the keyhole turns, then the door swings. */
+  .vault-door {
+    transition: transform 1.5s 0.35s cubic-bezier(0.45, 0, 0.15, 1);
+  }
+  .vault-door i {
+    transition: transform 0.5s cubic-bezier(0.45, 0, 0.15, 1);
+  }
+  .vault-box.is-open .vault-door i {
+    transform: translateY(-50%) rotate(90deg);
   }
 
   .cal-grid[data-move="next"] { animation: cal-next 0.24s ease-out; }
