@@ -34,7 +34,7 @@
           async src="//gc.zgo.at/count.js"></script>
 </head>
 
-<body id="top">
+<body id="top" class="page-events">
 
 
   <header class="site-header">
@@ -57,32 +57,39 @@
 
   <main>
 
-    <!-- The light green band at the top of the page, with the button back home. -->
-    <section class="page-header">
-      <div class="container">
-        <a class="button button-outline button-back" href="index.html"><span aria-hidden="true">&larr;</span> Back to home</a>
-        <p class="eyebrow">Events</p>
-        <h1 class="section-title">What's coming up.</h1>
-        <p class="section-intro">Our calendar of talks, networking sessions and insight days. Dates are added here, and on our Instagram, as soon as they're confirmed.</p>
+    <!-- ====================================================================
+         FIRST SCREEN: the words on the left, the calendar on the right.
+         The calendar is built from data/events.js. To add an event, edit that
+         file, not this one. The chosen day's events appear under the words.
+         ==================================================================== -->
+    <section id="calendar-section" class="ev-hero">
+      <div class="container ev-hero-grid">
+
+        <div class="ev-intro">
+          <a class="button button-outline button-back" href="index.html"><span aria-hidden="true">&larr;</span> Back to home</a>
+          <p class="eyebrow">Events</p>
+          <h1 class="ev-title">What's coming up.</h1>
+          <p class="section-intro">Our calendar of talks, networking sessions and insight days. Dates are added here, and on our Instagram, as soon as they're confirmed.</p>
+        </div>
+
+        <div id="calendar" class="calendar">
+          <noscript><p class="empty-note">Turn on JavaScript to see the calendar.</p></noscript>
+        </div>
+
+        <aside id="calendar-details" class="calendar-details" aria-live="polite"></aside>
+
       </div>
     </section>
 
-    <!-- ====================================================================
-         CALENDAR AND UPCOMING EVENTS
-         Both are built from data/events.js. To add an event, edit that file,
-         not this one.
-         ==================================================================== -->
-    <section id="calendar-section" class="section">
-      <div class="container">
-        <div class="calendar-layout">
-          <div id="calendar" class="calendar">
-            <noscript><p class="empty-note">Turn on JavaScript to see the calendar.</p></noscript>
-          </div>
-          <aside id="calendar-details" class="calendar-details" aria-live="polite"></aside>
-        </div>
 
-        <h2 class="about-subtitle about-subtitle-spaced">Upcoming events</h2>
-        <div id="upcoming-list" class="events-list events-upcoming"></div>
+    <!-- ====================================================================
+         UPCOMING EVENTS
+         Also built from data/events.js. Past events drop off by themselves.
+         ==================================================================== -->
+    <section class="ev-section">
+      <div class="container">
+        <h2 class="ev-heading">Upcoming events</h2>
+        <div id="upcoming-list" class="events-list"></div>
       </div>
     </section>
 
@@ -92,13 +99,14 @@
          The TYPES of event we run, each with its date "to be announced"
          (TBA). Real, dated events go in data/events.js instead.
          ==================================================================== -->
-    <section id="events" class="section section-divided">
+    <section id="events" class="ev-section ev-section-last">
       <div class="container">
 
-        <h2 class="about-subtitle">What to expect</h2>
-
-        <!-- The status label. -->
-        <p class="status-pill status-spaced"><span class="status-dot" aria-hidden="true"></span>Programme in development</p>
+        <div class="ev-head">
+          <h2 class="ev-heading">What to expect</h2>
+          <!-- The status label. -->
+          <p class="status-pill"><span class="status-dot" aria-hidden="true"></span>Programme in development</p>
+        </div>
 
         <!-- ================================================================
              HOW TO ADD, EDIT OR REMOVE AN EVENT
@@ -113,12 +121,12 @@
                2. Paste it directly above or below another event
                   (never in the middle of one).
                3. Change the date, type, title, location and description.
-                  For the date badge, replace TBA with the day number and
+                  For the big date, replace TBA with the day number and
                   add a second line for the month, like this:
                       <span class="event-day">12</span>
                       <span class="event-month">Nov</span>
                4. Delete the word "event-planned" from the first line of the
-                  block. It gives unconfirmed events their dashed border.
+                  block. It gives unconfirmed events their paler date.
                5. Save the file, then refresh the page in your browser.
 
              TO REMOVE AN EVENT: delete its whole block, start to end.
@@ -131,21 +139,25 @@
           <!-- >>>>>>>>>> START OF ONE EVENT (copy from here) >>>>>>>>>> -->
           <article class="event event-planned">
 
-            <!-- The dark date badge. "TBA" means "to be announced". -->
+            <!-- The big date on the left. "TBA" means "to be announced". -->
             <div class="event-date">
               <span class="event-day">TBA</span>
             </div>
 
-            <!-- The event details. -->
+            <!-- The event details: its name first, then everything else. -->
             <div class="event-info">
-              <!-- Type of event, e.g. Speakers, Networking, Insight Days (or anything you like). -->
-              <p class="event-tag">Speakers</p>
-              <!-- Event title. -->
-              <h3 class="event-title">Specialist speaker events</h3>
-              <!-- Where it takes place. -->
-              <p class="event-location">Speakers and venue to be announced</p>
-              <!-- A short description: one or two sentences. -->
-              <p class="event-description">Practitioners from less-travelled corners of finance talk about their work and the route they took to get there.</p>
+              <div class="event-name">
+                <!-- Type of event, e.g. Speakers, Networking, Insight Days (or anything you like). -->
+                <p class="event-tag">Speakers</p>
+                <!-- Event title. -->
+                <h3 class="event-title">Specialist speaker events</h3>
+              </div>
+              <div class="event-more">
+                <!-- Where it takes place. -->
+                <p class="event-location">Speakers and venue to be announced</p>
+                <!-- A short description: one or two sentences. -->
+                <p class="event-description">Practitioners from less-travelled corners of finance talk about their work and the route they took to get there.</p>
+              </div>
             </div>
 
           </article>
@@ -159,10 +171,14 @@
             </div>
 
             <div class="event-info">
-              <p class="event-tag">Networking</p>
-              <h3 class="event-title">Networking sessions</h3>
-              <p class="event-location">Venue to be announced</p>
-              <p class="event-description">Meet professionals and fellow members in a relaxed setting, and start building the contacts that open doors.</p>
+              <div class="event-name">
+                <p class="event-tag">Networking</p>
+                <h3 class="event-title">Networking sessions</h3>
+              </div>
+              <div class="event-more">
+                <p class="event-location">Venue to be announced</p>
+                <p class="event-description">Meet professionals and fellow members in a relaxed setting, and start building the contacts that open doors.</p>
+              </div>
             </div>
 
           </article>
@@ -176,10 +192,14 @@
             </div>
 
             <div class="event-info">
-              <p class="event-tag">Insight Days</p>
-              <h3 class="event-title">Firm visits</h3>
-              <p class="event-location">Firms and locations to be announced</p>
-              <p class="event-description">Organised visits and insight programmes that take you inside firms to see what the work is really like.</p>
+              <div class="event-name">
+                <p class="event-tag">Insight Days</p>
+                <h3 class="event-title">Firm visits</h3>
+              </div>
+              <div class="event-more">
+                <p class="event-location">Firms and locations to be announced</p>
+                <p class="event-description">Organised visits and insight programmes that take you inside firms to see what the work is really like.</p>
+              </div>
             </div>
 
           </article>
@@ -191,13 +211,15 @@
 
     <!-- ====================================================================
          BE THE FIRST TO KNOW
+         The dark close. "data-light-words" makes the sentence light up word by
+         word as the visitor scrolls (see script.js).
          ==================================================================== -->
-    <section class="section section-cta">
+    <section class="ev-close">
       <div class="container">
-        <h2 class="cta-title">Be the first to know.</h2>
-        <p class="cta-text">Follow us on Instagram to hear as soon as dates are confirmed. Know someone we should invite to speak? <a class="text-link" href="contact.html">Tell us</a>.</p>
+        <h2 class="ev-close-title">Be the first to know.</h2>
+        <p class="ev-close-text" data-light-words>Follow us on Instagram to hear as soon as dates are confirmed. Know someone we should invite to speak? <a class="text-link" href="contact.html">Tell us</a>.</p>
         <div class="button-row">
-          <a class="button button-solid" href="https://www.instagram.com/warwickalternativeinvestment/" target="_blank" rel="noopener">Follow on Instagram</a>
+          <a class="button button-light" href="https://www.instagram.com/warwickalternativeinvestment/" target="_blank" rel="noopener">Follow on Instagram</a>
         </div>
       </div>
     </section>

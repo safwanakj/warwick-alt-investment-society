@@ -9,6 +9,7 @@
      3. Profile cards                       (people.html)
      4. Substack feed                       (newsletter.html)
      5. Research library                    (newsletter.html)
+     6. A sentence that lights up           (events.html)
 
    You shouldn't need to edit this file. The CONTENT (events, people, photos,
    articles) lives in the files in the data folder, which explain themselves.
@@ -84,14 +85,14 @@
       return '<article class="event">' +
         '<div class="event-date"><span class="event-day">' + ev.day.getDate() + '</span>' +
         '<span class="event-month">' + MONTHS[ev.day.getMonth()].slice(0, 3) + '</span></div>' +
-        '<div class="event-info">' +
+        '<div class="event-info"><div class="event-name">' +
           (ev.type ? '<p class="event-tag">' + esc(ev.type) + '</p>' : '') +
-          '<h3 class="event-title">' + esc(ev.title) + '</h3>' +
+          '<h3 class="event-title">' + esc(ev.title) + '</h3></div><div class="event-more">' +
           '<p class="event-when">' + esc(longDate(ev.day)) + ' · ' + esc(timeRange(ev)) + '</p>' +
           (ev.location ? '<p class="event-location">' + esc(ev.location) + '</p>' : '') +
           (ev.description ? '<p class="event-description">' + esc(ev.description) + '</p>' : '') +
           (ev.link ? '<a class="pillar-link" href="' + esc(ev.link) + '" target="_blank" rel="noopener">Sign up <span aria-hidden="true">&nearr;</span></a>' : '') +
-        '</div></article>';
+        '</div></div></article>';
     }
 
     // ---- The upcoming list ----
@@ -109,7 +110,8 @@
     var selected = null;
     var details = document.getElementById("calendar-details");
 
-    function render() {
+    // "move" is "prev" or "next" when the month changes, so the days slide that way.
+    function render(move) {
       var year = shown.getFullYear(), month = shown.getMonth();
       var first = new Date(year, month, 1);
       var offset = (first.getDay() + 6) % 7;           // weeks start on Monday
@@ -123,7 +125,7 @@
           '<button type="button" class="cal-btn cal-today" data-cal="today">Today</button>' +
           '<button type="button" class="cal-btn" data-cal="next" aria-label="Next month">&rarr;</button>' +
         '</div></div>' +
-        '<div class="cal-grid">' +
+        '<div class="cal-grid"' + (move ? ' data-move="' + move + '"' : '') + '>' +
         DAYS.map(function (d) { return '<div class="cal-dow" aria-hidden="true"><span>' + d.slice(0, 3) + '</span></div>'; }).join("");
 
       for (var i = 0; i < cells; i++) {
@@ -132,13 +134,16 @@
         var list = inMonth ? (byDay[dayKey(date)] || []) : [];
         var classes = "cal-day" + (inMonth ? "" : " is-outside") +
           (sameDay(date, today) ? " is-today" : "") +
+          (date < today ? " is-past" : "") +
           (list.length ? " has-events" : "") +
           (selected && sameDay(date, selected) ? " is-selected" : "");
 
         if (!inMonth) { html += '<div class="' + classes + '" aria-hidden="true"></div>'; continue; }
 
         var label = longDate(date) + (list.length ? ", " + list.length + (list.length === 1 ? " event" : " events") : "");
-        html += '<button type="button" class="' + classes + '" data-day="' + date.getDate() + '" aria-label="' + esc(label) + '">' +
+        html += '<button type="button" class="' + classes + '" data-day="' + date.getDate() + '" aria-label="' + esc(label) + '"' +
+          ' aria-pressed="' + (selected && sameDay(date, selected) ? "true" : "false") + '"' +
+          (sameDay(date, today) ? ' aria-current="date"' : '') + '>' +
           '<span class="cal-num">' + date.getDate() + '</span>' +
           list.slice(0, 2).map(function (ev) { return '<span class="cal-event">' + esc(ev.title) + '</span>'; }).join("") +
           (list.length > 2 ? '<span class="cal-more">+' + (list.length - 2) + ' more</span>' : '') +
@@ -172,7 +177,12 @@
       if (action === "prev") shown = new Date(shown.getFullYear(), shown.getMonth() - 1, 1);
       if (action === "next") shown = new Date(shown.getFullYear(), shown.getMonth() + 1, 1);
       if (action === "today") { shown = new Date(today.getFullYear(), today.getMonth(), 1); selected = today; }
-      if (action) { if (action !== "today") selected = null; render(); return; }
+      if (action) {
+        if (action !== "today") selected = null;
+        render(action === "today" ? "" : action);
+        cal.querySelector('[data-cal="' + action + '"]').focus();   // keep the keyboard's place
+        return;
+      }
       var day = btn.getAttribute("data-day");
       if (day) {
         selected = new Date(shown.getFullYear(), shown.getMonth(), Number(day));
@@ -458,9 +468,52 @@
   }
 
 
+  /* ==========================================================================
+     6. A SENTENCE THAT LIGHTS UP
+     The words of anything marked data-light-words go from half-lit to fully
+     lit as the visitor scrolls. Without this script, or for people who prefer
+     less motion, the whole sentence is simply lit.
+     ========================================================================== */
+  function initLightWords() {
+    var text = document.querySelector("[data-light-words]");
+    if (!text || reduceMotion) return;
+
+    var words = [];
+    (function split(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+        if (child.nodeType === 1) { split(child); return; }
+        if (child.nodeType !== 3) return;
+        var bits = document.createDocumentFragment();
+        child.nodeValue.split(/(\s+)/).forEach(function (bit) {
+          if (!bit.trim()) { bits.appendChild(document.createTextNode(bit)); return; }
+          var span = document.createElement("span");
+          span.className = "light-word";
+          span.textContent = bit;
+          words.push(span);
+          bits.appendChild(span);
+        });
+        node.replaceChild(bits, child);
+      });
+    })(text);
+
+    function update() {
+      var box = text.getBoundingClientRect(), tall = window.innerHeight;
+      var start = tall * 0.9, end = tall * 0.6;            // where the first and last words light
+      var share = (start - box.top) / (start - end + box.height);
+      var atEnd = tall + window.scrollY >= document.documentElement.scrollHeight - 2;
+      var lit = atEnd ? words.length : Math.round(Math.max(0, Math.min(1, share)) * words.length);
+      words.forEach(function (w, i) { w.classList.toggle("is-lit", i < lit); });
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
+
   initEvents();
   initCarousel();
   initProfiles();
   initSubstack();
   initLibrary();
+  initLightWords();
 })();
