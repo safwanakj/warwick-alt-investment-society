@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<!-- HOMEPAGE HERO, OPTION 2b: The J-curve
+     Option 2 (The Cover) with a new graphic. Everything except the artwork
+     drawn in the script at the bottom is identical to 2-the-cover.html.
+     The private equity J-curve draws itself over a faint market chart.
+     This is a preview only: delete the hero-options folder once picked. -->
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Option 2b: The J-curve | WAIS homepage hero</title>
+  <meta name="theme-color" content="#01261A">
+  <link rel="icon" href="../images/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Newsreader:opsz,wght@6..72,300..700&display=swap" rel="stylesheet">
+  <style>
+    /* COLOURS AND FONTS: change these to re-tint the whole option. */
+    :root {
+      --bg: #01261A;
+      --ink: #F3F6F1;
+      --soft: #B4C9BD;
+      --accent: #FF9C7E;
+      --rule: #285343;
+      --body: "Manrope", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 clamp(1.25rem, 4.5vw, 4rem); }
+
+    /* NAV */
+    .nav { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; min-height: 5rem; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; font-size: 0.95rem; font-weight: 700; line-height: 1.2; text-decoration: none; }
+    .brand img { width: 2.75rem; height: 2.75rem; border-radius: 50%; }
+    .nav ul { display: flex; gap: clamp(1.1rem, 2.2vw, 2.1rem); margin: 0; padding: 0; list-style: none; }
+    .nav li a { display: flex; align-items: center; min-height: 2.75rem; font-size: 1rem; font-weight: 600; text-decoration: none; }
+    .nav li a span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; padding-bottom: 3px; transition: background-size 0.15s; }
+    .nav li a:hover span { background-size: 100% 2px; }
+    .menu { display: none; }
+
+    /* HERO: exactly one screen tall */
+    .hero { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; overflow: hidden; }
+    .hero canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+    h1 { margin: 0; text-wrap: balance; }
+    h1 .line { display: block; overflow: hidden; overflow: clip; overflow-clip-margin: 0.06em; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+    h1 .line > span { display: block; }
+    .notice { margin: 0; font-size: 0.95rem; font-weight: 600; line-height: 1.4; }
+    .lead { margin: 0; text-wrap: balance; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 1.6rem; border: 2px solid var(--accent); font-size: 1.05rem; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.12s; }
+    .btn-main { background: var(--accent); color: var(--bg); }
+    .btn-main:hover { background: var(--ink); border-color: var(--ink); transform: translateY(-1px); }
+    .btn-second { border-color: color-mix(in srgb, var(--ink) 45%, transparent); }
+    .btn-second:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); transform: translateY(-1px); }
+    .btn:active { transform: scale(0.985); }
+
+    /* PAUSE: stops the moving background */
+    .pause { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: none; padding: 0; background: transparent; border: 0; color: var(--ink); cursor: pointer; opacity: 0.75; }
+    .pause:hover { opacity: 1; }
+    .pause i { width: 12px; height: 14px; border: solid currentColor; border-width: 0 4px; }
+    .pause[aria-pressed="true"] i { width: 0; height: 0; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent currentColor; }
+
+    @media (max-width: 480px) { .actions .btn { flex: 1; padding: 0 0.5rem; } }
+
+    /* PHONES AND SMALL TABLETS: the links fold into a menu */
+    @media (max-width: 820px) {
+      .nav { min-height: 4.5rem; }
+      .nav > ul { display: none; }
+      .menu { display: block; }
+      .menu summary { display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.25rem; font-weight: 700; cursor: pointer; list-style: none; }
+      .menu summary::-webkit-details-marker { display: none; }
+      .menu ul { position: absolute; inset: 100% calc(-1 * clamp(1.25rem, 4.5vw, 4rem)) auto; display: block; padding: 0.5rem clamp(1.25rem, 4.5vw, 4rem) 1.5rem; background: var(--bg); border-bottom: 1px solid var(--rule); }
+      .menu li a { min-height: 3.25rem; font-size: 1.35rem; }
+    }
+
+    /* LAYOUT: headline on the left over the artwork; cover lines along the foot. */
+    .main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(1.25rem, 3.4vh, 2.5rem); padding-top: 1rem; padding-bottom: 1.75rem; }
+    h1 { max-width: 9.2em; font-family: "Newsreader", Georgia, serif; font-size: min(10.6vw, 10.5rem, 15.8vh); font-weight: 400; line-height: 0.9; letter-spacing: -0.045em; margin-left: -0.03em; }
+    h1 .line { padding-left: 0.02em; padding-bottom: 0.22em; margin-bottom: -0.22em; }
+    .lead { max-width: 31rem; font-size: clamp(1.1rem, 1.45vw, 1.3rem); line-height: 1.55; }
+    .notice { color: var(--accent); }
+    .btn { border-radius: 4px; }
+    .btn-second { padding: 0 0.75rem; border-color: transparent; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+
+    /* COVER LINES: the three "At a glance" links from the homepage. */
+    .lines { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: center; border-top: 1px solid var(--rule); }
+    .lines a { display: block; padding: 1.4rem 1.5rem 1.6rem 0; text-decoration: none; }
+    .lines strong { display: block; font-family: "Newsreader", Georgia, serif; font-size: clamp(1.45rem, 2.1vw, 1.9rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; }
+    .lines span { display: block; margin-top: 0.3rem; font-size: 1rem; font-weight: 600; color: var(--accent); }
+    .lines a:hover span { text-decoration: underline; text-underline-offset: 0.25em; }
+    @media (max-width: 820px) {
+      .main { justify-content: flex-end; }
+      h1 { font-size: min(17.2vw, 8.5rem, 15vh); }
+      .lines { grid-template-columns: minmax(0, 1fr); padding: 0.4rem 0 0.6rem; }
+      .lines a { display: flex; align-items: center; justify-content: space-between; min-height: 2.9rem; padding: 0; }
+      .lines strong { font-size: 1.35rem; }
+      .lines span { margin: 0; }
+      .lines .pause { position: absolute; right: 0; bottom: calc(100% + 2rem); }
+      .actions { padding-right: 3.25rem; }
+    }
+    /* Short laptop windows. */
+    @media (min-width: 821px) and (max-height: 840px) {
+      .main { gap: 1rem; padding-top: 0; padding-bottom: 1.25rem; }
+      .lines a { padding: 1rem 1.5rem 1.1rem 0; }
+    }
+    /* Very short phones: the cover lines give way to the headline. */
+    @media (max-width: 820px) and (max-height: 700px) { .lines a { display: none; } }
+
+    /* THE ENTRANCE: once on load. Skipped for people who prefer less motion. */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes rise { from { transform: translateY(112%); } }
+      @keyframes fade { from { opacity: 0; transform: translateY(12px); } }
+      h1 .line > span { animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+      h1 .line:nth-child(2) > span { animation-delay: 0.08s; }
+      h1 .line:nth-child(3) > span { animation-delay: 0.16s; }
+      .in { animation: fade 0.55s 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+      .in-2 { animation-delay: 0.48s; }
+    }
+    @media (prefers-reduced-motion: reduce) { .pause { display: none; } }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <canvas id="ground" aria-hidden="true"></canvas>
+
+    <header class="wrap">
+      <nav class="nav" aria-label="Main menu">
+        <a class="brand" href="../index.html"><img src="../images/logo.png" alt=""><span>Warwick Alternative<br>Investment Society</span></a>
+        <ul>
+          <li><a href="../about.html"><span>About</span></a></li>
+          <li><a href="../events.html"><span>Events</span></a></li>
+          <li><a href="../people.html"><span>People</span></a></li>
+          <li><a href="../newsletter.html"><span>Newsletter</span></a></li>
+          <li><a href="../follow.html"><span>Follow</span></a></li>
+          <li><a href="../contact.html"><span>Contact</span></a></li>
+        </ul>
+        <details class="menu"><summary>Menu</summary>
+          <ul>
+          <li><a href="../about.html"><span>About</span></a></li>
+          <li><a href="../events.html"><span>Events</span></a></li>
+          <li><a href="../people.html"><span>People</span></a></li>
+          <li><a href="../newsletter.html"><span>Newsletter</span></a></li>
+          <li><a href="../follow.html"><span>Follow</span></a></li>
+          <li><a href="../contact.html"><span>Contact</span></a></li>
+          </ul>
+        </details>
+      </nav>
+    </header>
+
+    <div class="wrap main">
+      <p class="notice in">Exec applications are now closed. Thank you to everyone who applied!</p>
+      <h1><span class="line"><span>Finance,</span></span> <span class="line"><span>beyond the</span></span> <span class="line"><span>obvious.</span></span></h1>
+      <p class="lead in">Specialist speakers, networking and firm visits that open up the corners of finance most students never hear about.</p>
+      <div class="actions in in-2">
+        <a class="btn btn-main" href="../about.html">What we do</a>
+        <a class="btn btn-second" href="../people.html">Meet the team</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="lines in in-2">
+        <a href="../about.html"><strong>What we're about</strong><span>Read about us &rarr;</span></a>
+        <a href="../events.html"><strong>What's coming up</strong><span>See events &rarr;</span></a>
+        <a href="../contact.html"><strong>Talk to us</strong><span>Contact us &rarr;</span></a>
+        <button class="pause" type="button" aria-label="Pause background motion" aria-pressed="false"><i></i></button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* THE MOVING BACKGROUND
+       draw(ctx, w, h, t) paints one picture; t is the time in seconds. */
+    (function () {
+      var canvas = document.getElementById("ground"), ctx = canvas.getContext("2d");
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var button = document.querySelector(".pause");
+      var w = 0, h = 0, t = still ? 18 : 0, last = 0, paused = false, seen = true;
+
+      // WHERE THE ARTWORK MAY GO: beside the headline on a computer, above the
+      // words on a phone. Measured from the page, so it never sits on the text.
+      var area = {}, wide = true;
+      function setup() {
+        wide = w > 820;
+        var hero = canvas.getBoundingClientRect(), notice = document.querySelector(".notice"), right = 0;
+        document.querySelectorAll("h1 .line > span").forEach(function (line) {
+          var r = document.createRange(); r.selectNodeContents(line);
+          right = Math.max(right, r.getBoundingClientRect().right - hero.left);
+        });
+        area = wide
+          ? { left: right + w * 0.02, right: w - Math.min(64, w * 0.045), top: 92, bottom: document.querySelector(".lines").offsetTop - 24, words: right }
+          : { left: Math.max(20, w * 0.045), right: w - Math.max(20, w * 0.045), top: Math.min(76, notice.offsetTop - 106), bottom: notice.offsetTop - 16, words: notice.offsetTop };
+        area.w = area.right - area.left; area.h = area.bottom - area.top;
+      }
+      function copper(a) { return "rgba(255,156,126," + Math.max(0, Math.min(1, a)).toFixed(3) + ")"; }
+      function ease(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+      function label(text, x, y, a, align) {
+        ctx.font = "600 " + (wide ? 14 : 11) + "px Manrope, sans-serif";
+        ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+        if (a < 0.01) return;
+        ctx.save(); ctx.globalAlpha = Math.min(1, a * 1.4);      // a small clear space round the word
+        ctx.lineWidth = 7; ctx.lineJoin = "round"; ctx.strokeStyle = "#01261A"; ctx.strokeText(text, x, y); ctx.restore();
+        ctx.fillStyle = copper(a); ctx.fillText(text, x, y);
+      }
+      // Softens the artwork behind the words and along the foot.
+      function fade(ctx) {
+        ctx.globalCompositeOperation = "destination-out";
+        var g = wide ? ctx.createLinearGradient(area.words - w * 0.12, 0, area.words + w * 0.09, 0)
+                     : ctx.createLinearGradient(0, area.words + 4, 0, area.words - 44);
+        g.addColorStop(0, "rgba(0,0,0,0.96)"); g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        if (wide) {
+          g = ctx.createLinearGradient(0, area.bottom - 60, 0, area.bottom + 50);
+          g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,0.9)");
+          ctx.fillStyle = g; ctx.fillRect(0, area.bottom - 60, w, h);
+        } else {                     // phones: quieter behind the logo and Menu
+          g = ctx.createLinearGradient(0, 58, 0, 84);
+          g.addColorStop(0, "rgba(0,0,0,0.78)"); g.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = g; ctx.fillRect(0, 0, w, 84);
+        }
+        ctx.globalCompositeOperation = "source-over";
+      }
+
+      // ----------------------------------------------------------------------
+      // THE J-CURVE: a private equity fund costs money in its early years,
+      // then climbs as its companies are sold. The shape is an illustration,
+      // not real performance.
+      // ----------------------------------------------------------------------
+      var LOOP = 30;                 // seconds: draws for 13, rests, fades, starts again
+      var candles = [];
+      (function () {                 // a made-up market, the same every time
+        var seed = 7, v = 0.42; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+        for (var i = 0; i < 26; i++) {
+          var open = v; v = Math.max(0.12, Math.min(0.88, v + (rnd() - 0.46) * 0.17));
+          candles.push({ o: open, c: v, hi: Math.max(open, v) + rnd() * 0.06, lo: Math.min(open, v) - rnd() * 0.06 });
+        }
+      })();
+      // The curve, as points: how far along, how high (0 is break-even), and
+      // how steep. It is joined up smoothly between them.
+      var SHAPE = [[0, 0, -2.3], [0.2, -0.27, 0], [0.42, 0, 1.65], [1, 0.66, 0.62]];
+      function J(x) {
+        for (var i = 0; i < 2 && x > SHAPE[i + 1][0]; i++) {}
+        var a = SHAPE[i], b = SHAPE[i + 1], d = b[0] - a[0], s = (x - a[0]) / d, q = s * s, c = q * s;
+        return (2 * c - 3 * q + 1) * a[1] + (c - 2 * q + s) * d * a[2] + (3 * q - 2 * c) * b[1] + (c - q) * d * b[2];
+      }
+      function draw(ctx, w, h, t) {
+        var x0 = area.left, x1 = area.right, y0 = area.top + (wide ? 16 : 0), y1 = area.bottom - (wide ? 34 : 4);
+        var H = y1 - y0, zero = y0 + H * 0.7;
+        var now = t % LOOP, drawn = ease(now / 13), gone = ease((LOOP - now) / 3), N = wide ? 160 : 110, i, k;
+        function X(s) { return x0 + (x1 - x0) * s; }
+        function Y(v) { return zero - v * H; }
+        ctx.clearRect(0, 0, w, h); ctx.lineJoin = "round"; ctx.lineCap = "round";
+
+        // The grid, its lines fading in and out one after another.
+        var cols = wide ? 10 : 8, rows = wide ? 8 : 5;
+        for (i = 0; i <= cols; i++) grid(X(i / cols), y0, X(i / cols), y1, i);
+        for (i = 0; i <= rows; i++) grid(x0, y0 + H * i / rows, x1, y0 + H * i / rows, i + 4);
+        function grid(ax, ay, bx, by, n) {
+          ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by);
+          ctx.strokeStyle = copper(0.07 + 0.1 * (0.5 + 0.5 * Math.sin(t * 0.35 - n * 0.8))); ctx.lineWidth = 0.7; ctx.stroke();
+        }
+        // The candlesticks, a slow wave of light passing along them.
+        var count = wide ? candles.length : 16, step = (x1 - x0) / count;
+        for (i = 0; i < count; i++) {
+          var c = candles[i], a = 0.04 + 0.24 * Math.pow(0.5 + 0.5 * Math.sin(t * 0.3 - i * 0.28), 2), cx = x0 + step * (i + 0.5), bw = step * 0.44;
+          var top = y1 - Math.max(c.o, c.c) * H, low = y1 - Math.min(c.o, c.c) * H;
+          ctx.strokeStyle = copper(a); ctx.lineWidth = 0.9; ctx.beginPath();
+          ctx.moveTo(cx, y1 - c.hi * H); ctx.lineTo(cx, top); ctx.moveTo(cx, low); ctx.lineTo(cx, y1 - c.lo * H);
+          ctx.rect(cx - bw / 2, top, bw, Math.max(1.5, low - top)); ctx.stroke();
+          if (c.c < c.o) { ctx.fillStyle = copper(a * 0.45); ctx.fill(); }
+        }
+        // The break-even line.
+        ctx.beginPath(); ctx.moveTo(x0, zero); ctx.lineTo(x1, zero); ctx.strokeStyle = copper(0.5); ctx.lineWidth = 0.9; ctx.stroke();
+
+        // Engraver's shading between the curve and break-even.
+        var hatch = wide ? 6 : 5, reach = X(drawn);
+        ctx.beginPath();
+        for (var hx = x0 + hatch; hx < reach; hx += hatch) { ctx.moveTo(hx, zero); ctx.lineTo(hx, Y(J((hx - x0) / (x1 - x0)))); }
+        ctx.strokeStyle = copper(0.2 * gone); ctx.lineWidth = 0.7; ctx.stroke();
+
+        // Fainter sister curves, then the J-curve itself.
+        for (k = 5; k >= 0; k--) {
+          ctx.beginPath();
+          for (i = 0; i <= N; i++) {
+            var s = i / N * drawn, v = J(s) * (1 - k * 0.12);
+            if (i) ctx.lineTo(X(s), Y(v)); else ctx.moveTo(X(s), Y(v));
+          }
+          ctx.strokeStyle = copper((k ? 0.42 - k * 0.055 : 1) * gone); ctx.lineWidth = k ? 0.8 : (wide ? 2.2 : 1.8); ctx.stroke();
+        }
+        // Two faint words, so the shape explains itself.
+        if (wide) {
+          label("Capital invested", X(0.21), zero - 16, 0.7 * gone * ease((drawn - 0.12) / 0.12), "center");
+          label("Capital returned", X(0.76), zero + 20, 0.7 * gone * ease((drawn - 0.6) / 0.15), "center");
+        }
+        // The travelling point.
+        var py = Y(J(drawn)), beat = 0.5 + 0.5 * Math.sin(t * 1.6);
+        ctx.beginPath(); ctx.arc(reach, py, wide ? 4.5 : 3.2, 0, 7); ctx.fillStyle = copper(gone); ctx.fill();
+        ctx.beginPath(); ctx.arc(reach, py, (wide ? 10 : 7) + 3 * beat, 0, 7); ctx.strokeStyle = copper(0.45 * gone); ctx.lineWidth = 0.9; ctx.stroke();
+        fade(ctx);
+      }
+
+      function size() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.clientWidth; h = canvas.clientHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (typeof setup === "function") setup();
+        draw(ctx, w, h, t);
+      }
+      function loop(now) {
+        requestAnimationFrame(loop);
+        if (now - last < 32) return;                       // about 30 pictures a second
+        var step = Math.min((now - last) / 1000, 0.1); last = now;
+        if (paused || !seen) return;
+        t += step; draw(ctx, w, h, t);
+      }
+      new ResizeObserver(size).observe(canvas);
+      if (document.fonts) document.fonts.ready.then(size);   // measure again once the fonts arrive
+      size();
+      if (!still) {
+        new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(canvas);
+        requestAnimationFrame(loop);
+      }
+      button.addEventListener("click", function () {
+        paused = !paused;
+        button.setAttribute("aria-pressed", paused);
+        document.documentElement.classList.toggle("is-paused", paused);
+      });
+    })();
+  </script>
+</body>
+</html>

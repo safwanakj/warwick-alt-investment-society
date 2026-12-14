@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<!-- HOMEPAGE HERO, OPTION 2a: Capital flows
+     Option 2 (The Cover) with a new graphic. Everything except the artwork
+     drawn in the script at the bottom is identical to 2-the-cover.html.
+     A globe: money travels from investors to funds to companies.
+     This is a preview only: delete the hero-options folder once picked. -->
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Option 2a: Capital flows | WAIS homepage hero</title>
+  <meta name="theme-color" content="#01261A">
+  <link rel="icon" href="../images/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Newsreader:opsz,wght@6..72,300..700&display=swap" rel="stylesheet">
+  <style>
+    /* COLOURS AND FONTS: change these to re-tint the whole option. */
+    :root {
+      --bg: #01261A;
+      --ink: #F3F6F1;
+      --soft: #B4C9BD;
+      --accent: #FF9C7E;
+      --rule: #285343;
+      --body: "Manrope", system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 clamp(1.25rem, 4.5vw, 4rem); }
+
+    /* NAV */
+    .nav { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; min-height: 5rem; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; min-height: 2.75rem; font-size: 0.95rem; font-weight: 700; line-height: 1.2; text-decoration: none; }
+    .brand img { width: 2.75rem; height: 2.75rem; border-radius: 50%; }
+    .nav ul { display: flex; gap: clamp(1.1rem, 2.2vw, 2.1rem); margin: 0; padding: 0; list-style: none; }
+    .nav li a { display: flex; align-items: center; min-height: 2.75rem; font-size: 1rem; font-weight: 600; text-decoration: none; }
+    .nav li a span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; padding-bottom: 3px; transition: background-size 0.15s; }
+    .nav li a:hover span { background-size: 100% 2px; }
+    .menu { display: none; }
+
+    /* HERO: exactly one screen tall */
+    .hero { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; overflow: hidden; }
+    .hero canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+    h1 { margin: 0; text-wrap: balance; }
+    h1 .line { display: block; overflow: hidden; overflow: clip; overflow-clip-margin: 0.06em; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+    h1 .line > span { display: block; }
+    .notice { margin: 0; font-size: 0.95rem; font-weight: 600; line-height: 1.4; }
+    .lead { margin: 0; text-wrap: balance; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 1.6rem; border: 2px solid var(--accent); font-size: 1.05rem; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.12s; }
+    .btn-main { background: var(--accent); color: var(--bg); }
+    .btn-main:hover { background: var(--ink); border-color: var(--ink); transform: translateY(-1px); }
+    .btn-second { border-color: color-mix(in srgb, var(--ink) 45%, transparent); }
+    .btn-second:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); transform: translateY(-1px); }
+    .btn:active { transform: scale(0.985); }
+
+    /* PAUSE: stops the moving background */
+    .pause { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex: none; padding: 0; background: transparent; border: 0; color: var(--ink); cursor: pointer; opacity: 0.75; }
+    .pause:hover { opacity: 1; }
+    .pause i { width: 12px; height: 14px; border: solid currentColor; border-width: 0 4px; }
+    .pause[aria-pressed="true"] i { width: 0; height: 0; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent currentColor; }
+
+    @media (max-width: 480px) { .actions .btn { flex: 1; padding: 0 0.5rem; } }
+
+    /* PHONES AND SMALL TABLETS: the links fold into a menu */
+    @media (max-width: 820px) {
+      .nav { min-height: 4.5rem; }
+      .nav > ul { display: none; }
+      .menu { display: block; }
+      .menu summary { display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.25rem; font-weight: 700; cursor: pointer; list-style: none; }
+      .menu summary::-webkit-details-marker { display: none; }
+      .menu ul { position: absolute; inset: 100% calc(-1 * clamp(1.25rem, 4.5vw, 4rem)) auto; display: block; padding: 0.5rem clamp(1.25rem, 4.5vw, 4rem) 1.5rem; background: var(--bg); border-bottom: 1px solid var(--rule); }
+      .menu li a { min-height: 3.25rem; font-size: 1.35rem; }
+    }
+
+    /* LAYOUT: headline on the left over the artwork; cover lines along the foot. */
+    .main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(1.25rem, 3.4vh, 2.5rem); padding-top: 1rem; padding-bottom: 1.75rem; }
+    h1 { max-width: 9.2em; font-family: "Newsreader", Georgia, serif; font-size: min(10.6vw, 10.5rem, 15.8vh); font-weight: 400; line-height: 0.9; letter-spacing: -0.045em; margin-left: -0.03em; }
+    h1 .line { padding-left: 0.02em; padding-bottom: 0.22em; margin-bottom: -0.22em; }
+    .lead { max-width: 31rem; font-size: clamp(1.1rem, 1.45vw, 1.3rem); line-height: 1.55; }
+    .notice { color: var(--accent); }
+    .btn { border-radius: 4px; }
+    .btn-second { padding: 0 0.75rem; border-color: transparent; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+
+    /* COVER LINES: the three "At a glance" links from the homepage. */
+    .lines { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: center; border-top: 1px solid var(--rule); }
+    .lines a { display: block; padding: 1.4rem 1.5rem 1.6rem 0; text-decoration: none; }
+    .lines strong { display: block; font-family: "Newsreader", Georgia, serif; font-size: clamp(1.45rem, 2.1vw, 1.9rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; }
+    .lines span { display: block; margin-top: 0.3rem; font-size: 1rem; font-weight: 600; color: var(--accent); }
+    .lines a:hover span { text-decoration: underline; text-underline-offset: 0.25em; }
+    @media (max-width: 820px) {
+      .main { justify-content: flex-end; }
+      h1 { font-size: min(17.2vw, 8.5rem, 15vh); }
+      .lines { grid-template-columns: minmax(0, 1fr); padding: 0.4rem 0 0.6rem; }
+      .lines a { display: flex; align-items: center; justify-content: space-between; min-height: 2.9rem; padding: 0; }
+      .lines strong { font-size: 1.35rem; }
+      .lines span { margin: 0; }
+      .lines .pause { position: absolute; right: 0; bottom: calc(100% + 2rem); }
+      .actions { padding-right: 3.25rem; }
+    }
+    /* Short laptop windows. */
+    @media (min-width: 821px) and (max-height: 840px) {
+      .main { gap: 1rem; padding-top: 0; padding-bottom: 1.25rem; }
+      .lines a { padding: 1rem 1.5rem 1.1rem 0; }
+    }
+    /* Very short phones: the cover lines give way to the headline. */
+    @media (max-width: 820px) and (max-height: 700px) { .lines a { display: none; } }
+
+    /* THE ENTRANCE: once on load. Skipped for people who prefer less motion. */
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes rise { from { transform: translateY(112%); } }
+      @keyframes fade { from { opacity: 0; transform: translateY(12px); } }
+      h1 .line > span { animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+      h1 .line:nth-child(2) > span { animation-delay: 0.08s; }
+      h1 .line:nth-child(3) > span { animation-delay: 0.16s; }
+      .in { animation: fade 0.55s 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+      .in-2 { animation-delay: 0.48s; }
+    }
+    @media (prefers-reduced-motion: reduce) { .pause { display: none; } }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <canvas id="ground" aria-hidden="true"></canvas>
+
+    <header class="wrap">
+      <nav class="nav" aria-label="Main menu">
+        <a class="brand" href="../index.html"><img src="../images/logo.png" alt=""><span>Warwick Alternative<br>Investment Society</span></a>
+        <ul>
+          <li><a href="../about.html"><span>About</span></a></li>
+          <li><a href="../events.html"><span>Events</span></a></li>
+          <li><a href="../people.html"><span>People</span></a></li>
+          <li><a href="../newsletter.html"><span>Newsletter</span></a></li>
+          <li><a href="../follow.html"><span>Follow</span></a></li>
+          <li><a href="../contact.html"><span>Contact</span></a></li>
+        </ul>
+        <details class="menu"><summary>Menu</summary>
+          <ul>
+          <li><a href="../about.html"><span>About</span></a></li>
+          <li><a href="../events.html"><span>Events</span></a></li>
+          <li><a href="../people.html"><span>People</span></a></li>
+          <li><a href="../newsletter.html"><span>Newsletter</span></a></li>
+          <li><a href="../follow.html"><span>Follow</span></a></li>
+          <li><a href="../contact.html"><span>Contact</span></a></li>
+          </ul>
+        </details>
+      </nav>
+    </header>
+
+    <div class="wrap main">
+      <p class="notice in">Exec applications are now closed. Thank you to everyone who applied!</p>
+      <h1><span class="line"><span>Finance,</span></span> <span class="line"><span>beyond the</span></span> <span class="line"><span>obvious.</span></span></h1>
+      <p class="lead in">Specialist speakers, networking and firm visits that open up the corners of finance most students never hear about.</p>
+      <div class="actions in in-2">
+        <a class="btn btn-main" href="../about.html">What we do</a>
+        <a class="btn btn-second" href="../people.html">Meet the team</a>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="lines in in-2">
+        <a href="../about.html"><strong>What we're about</strong><span>Read about us &rarr;</span></a>
+        <a href="../events.html"><strong>What's coming up</strong><span>See events &rarr;</span></a>
+        <a href="../contact.html"><strong>Talk to us</strong><span>Contact us &rarr;</span></a>
+        <button class="pause" type="button" aria-label="Pause background motion" aria-pressed="false"><i></i></button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* THE MOVING BACKGROUND
+       draw(ctx, w, h, t) paints one picture; t is the time in seconds. */
+    (function () {
+      var canvas = document.getElementById("ground"), ctx = canvas.getContext("2d");
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var button = document.querySelector(".pause");
+      var w = 0, h = 0, t = 23, last = 0, paused = false, seen = true;
+
+      // WHERE THE ARTWORK MAY GO: beside the headline on a computer, above the
+      // words on a phone. Measured from the page, so it never sits on the text.
+      var area = {}, wide = true;
+      function setup() {
+        wide = w > 820;
+        var hero = canvas.getBoundingClientRect(), notice = document.querySelector(".notice"), right = 0;
+        document.querySelectorAll("h1 .line > span").forEach(function (line) {
+          var r = document.createRange(); r.selectNodeContents(line);
+          right = Math.max(right, r.getBoundingClientRect().right - hero.left);
+        });
+        area = wide
+          ? { left: right + w * 0.02, right: w - Math.min(64, w * 0.045), top: 92, bottom: document.querySelector(".lines").offsetTop - 24, words: right }
+          : { left: Math.max(20, w * 0.045), right: w - Math.max(20, w * 0.045), top: Math.min(76, notice.offsetTop - 106), bottom: notice.offsetTop - 16, words: notice.offsetTop };
+        area.w = area.right - area.left; area.h = area.bottom - area.top;
+      }
+      function copper(a) { return "rgba(255,156,126," + Math.max(0, Math.min(1, a)).toFixed(3) + ")"; }
+      function ease(x) { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+      function label(text, x, y, a, align) {
+        ctx.font = "600 " + (wide ? 14 : 11) + "px Manrope, sans-serif";
+        ctx.textAlign = align || "left"; ctx.textBaseline = "middle";
+        if (a < 0.01) return;
+        ctx.save(); ctx.globalAlpha = Math.min(1, a * 1.4);      // a small clear space round the word
+        ctx.lineWidth = 7; ctx.lineJoin = "round"; ctx.strokeStyle = "#01261A"; ctx.strokeText(text, x, y); ctx.restore();
+        ctx.fillStyle = copper(a); ctx.fillText(text, x, y);
+      }
+      // Softens the artwork behind the words and along the foot.
+      function fade(ctx) {
+        ctx.globalCompositeOperation = "destination-out";
+        var g = wide ? ctx.createLinearGradient(area.words - w * 0.12, 0, area.words + w * 0.09, 0)
+                     : ctx.createLinearGradient(0, area.words + 4, 0, area.words - 44);
+        g.addColorStop(0, "rgba(0,0,0,0.96)"); g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        if (wide) {
+          g = ctx.createLinearGradient(0, area.bottom - 60, 0, area.bottom + 50);
+          g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,0.9)");
+          ctx.fillStyle = g; ctx.fillRect(0, area.bottom - 60, w, h);
+        } else {                     // phones: quieter behind the logo and Menu
+          g = ctx.createLinearGradient(0, 58, 0, 84);
+          g.addColorStop(0, "rgba(0,0,0,0.78)"); g.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = g; ctx.fillRect(0, 0, w, 84);
+        }
+        ctx.globalCompositeOperation = "source-over";
+      }
+
+      // ----------------------------------------------------------------------
+      // CAPITAL FLOWS: a slowly turning globe. Money leaves two investors
+      // (open circles), meets at a fund (double circle), then goes out to
+      // companies (solid dots). The places are financial centres used as
+      // artwork; the routes are not real deals.
+      // ----------------------------------------------------------------------
+      // Coastlines: Natural Earth (public domain), as longitude, latitude pairs.
+      var LAND = [[-68,-54,-65,-55,-68,-56,-73,-54,-75,-53,-71,-54,-69,-53,-68,-54],
+        [173,-41,174,-41,173,-44,168,-47,167,-46,167,-45,173,-41],
+        [175,-36,179,-38,175,-41,174,-40,175,-37,173,-35,175,-36],
+        [50,-14,47,-25,44,-25,43,-21,44,-16,48,-15,49,-12,50,-14],
+        [144,-14,145,-15,146,-19,153,-26,153,-32,149,-38,146,-39,141,-38,138,-34,137,-35,138,-33,136,-35,131,-31,117,-35,115,-34,116,-32,115,-29,113,-26,114,-26,114,-22,121,-20,126,-14,130,-15,132,-11,136,-12,136,-15,140,-18,142,-11,144,-14],
+        [109,-7,116,-8,111,-8,105,-7,106,-6,109,-7],
+        [134,-1,135,-3,138,-2,145,-4,151,-10,148,-10,145,-8,143,-9,138,-8,139,-7,138,-5,133,-4,132,-3,134,-2,131,-1,134,-1],
+        [125,1,120,0,121,-1,123,-1,122,-2,123,-5,121,-5,121,-3,120,-6,119,-5,120,1,125,1],
+        [106,-6,103,-4,95,5,97,5,104,0,106,-3,106,-6],
+        [118,2,119,1,118,1,116,-4,115,-4,110,-3,109,0,110,2,117,7,119,5,117,3,118,2],
+        [126,8,125,6,123,7,125,10,126,8],
+        [121,19,123,17,122,14,124,14,124,13,123,13,120,15,121,19],
+        [-73,20,-68,19,-71,18,-74,18,-72,19,-73,20],
+        [-80,23,-74,20,-78,20,-79,22,-82,23,-85,22,-80,23],
+        [141,37,140,35,136,33,135,35,131,34,132,33,131,31,129,33,139,38,140,41,142,40,141,37],
+        [144,44,146,43,140,42,142,46,144,44],
+        [-56,51,-57,50,-53,49,-53,47,-54,48,-59,48,-56,51],
+        [144,51,145,49,143,49,143,48,144,46,142,46,142,50,142,54,144,51],
+        [-7,52,-10,52,-10,54,-8,55,-6,55,-7,52],
+        [-3,59,-4,58,-2,58,-3,56,2,53,1,51,-6,50,-3,51,-5,52,-3,54,-6,57,-5,59,-3,59],
+        [-85,66,-80,64,-83,64,-87,64,-85,66],
+        [-15,66,-14,65,-19,63,-23,64,-22,64,-24,65,-22,65,-24,66,-24,66,-15,66],
+        [-175,67,-170,66,-173,64,-176,65,-179,66,-180,65,-180,69,-175,67],
+        [-91,69,-87,67,-86,70,-83,70,-81,68,-86,67,-93,62,-95,59,-92,57,-82,55,-80,51,-79,53,-80,55,-77,57,-79,59,-77,60,-78,62,-74,62,-70,61,-69,59,-68,58,-65,60,-62,56,-57,55,-56,52,-60,50,-66,50,-71,47,-65,49,-64,46,-62,46,-61,47,-60,46,-65,44,-66,44,-64,45,-67,45,-71,43,-70,42,-76,39,-76,37,-76,39,-76,36,-81,31,-80,25,-84,30,-94,30,-97,28,-98,22,-96,19,-92,19,-90,21,-87,22,-89,16,-83,15,-84,11,-81,9,-77,9,-72,12,-72,9,-70,12,-68,11,-62,11,-62,10,-57,6,-51,4,-50,0,-45,-2,-45,-3,-40,-3,-36,-5,-35,-7,-39,-13,-41,-22,-48,-25,-49,-29,-54,-34,-58,-34,-57,-37,-59,-39,-62,-39,-63,-41,-65,-41,-63,-43,-67,-46,-66,-47,-69,-51,-68,-52,-71,-54,-75,-52,-76,-49,-74,-47,-76,-47,-73,-42,-74,-43,-71,-32,-70,-20,-71,-17,-76,-15,-81,-6,-80,-3,-81,-1,-77,4,-78,8,-80,9,-81,7,-86,10,-87,13,-104,18,-114,32,-115,32,-115,30,-109,23,-112,25,-117,33,-121,35,-124,40,-125,48,-123,47,-123,49,-127,51,-134,58,-147,61,-152,59,-151,61,-158,56,-165,54,-157,59,-162,59,-166,62,-161,65,-168,66,-162,66,-167,68,-157,71,-137,69,-128,70,-109,67,-106,69,-101,68,-98,69,-96,67,-94,69,-96,70,-95,72,-91,69],
+        [-114,73,-108,72,-108,73,-105,73,-101,70,-107,69,-116,69,-117,70,-112,70,-119,72,-114,73],
+        [-87,73,-82,74,-81,72,-72,72,-68,70,-67,69,-69,69,-62,67,-64,65,-68,66,-65,63,-69,64,-66,62,-79,65,-74,65,-73,68,-79,70,-89,70,-90,72,-87,73],
+        [-100,74,-97,73,-98,73,-97,72,-98,71,-102,73,-100,73,-102,73,-100,74],
+        [-120,71,-126,72,-124,74,-125,74,-122,74,-116,73,-120,71],
+        [-108,76,-106,76,-106,75,-116,75,-118,75,-115,76,-108,76],
+        [58,71,51,72,56,75,61,76,69,77,58,74,55,72,58,71],
+        [-95,77,-89,76,-81,76,-80,75,-92,75,-97,77,-95,77],
+        [107,77,114,76,109,74,127,74,131,71,132,72,140,71,139,72,140,73,159,71,161,69,179,69,180,69,180,65,177,65,179,63,170,60,164,60,162,58,163,58,162,55,157,51,156,57,164,63,160,61,159,62,157,61,154,60,155,59,142,59,135,55,140,54,141,52,138,46,128,40,129,35,126,34,127,37,125,38,125,40,121,39,122,41,118,39,119,37,122,37,119,35,122,32,122,28,116,23,110,20,109,22,106,20,109,13,109,12,105,9,100,13,99,9,103,6,104,1,101,3,98,8,97,17,94,16,94,18,91,23,87,21,80,16,80,10,78,8,74,16,73,21,70,21,66,25,57,26,56,27,55,26,52,28,50,30,48,30,52,24,54,24,56,26,57,24,60,22,55,17,43,13,43,17,35,28,35,30,34,28,32,30,37,19,43,12,45,10,51,12,51,9,47,3,40,-3,39,-6,41,-15,35,-20,35,-24,33,-26,32,-29,28,-33,18,-34,14,-22,12,-17,14,-11,12,-5,9,-1,9,4,6,4,4,6,-9,5,-17,12,-18,15,-16,18,-17,22,-6,36,-2,35,10,37,11,37,10,34,19,30,22,33,34,31,36,37,28,37,26,39,34,42,38,41,42,42,37,45,39,47,35,46,36,45,34,44,32,45,33,46,31,47,28,43,29,41,23,40,24,38,22,36,20,42,13,46,13,44,18,40,17,40,16,38,15,40,9,44,3,43,-2,37,-9,37,-9,43,-1,44,-1,46,-5,49,-2,49,-2,50,8,54,9,57,11,58,10,55,11,54,20,54,21,55,22,57,24,57,23,59,29,60,21,61,22,63,25,65,22,66,18,63,17,61,19,60,16,56,13,55,10,59,6,59,5,62,15,68,25,71,40,68,41,67,40,66,33,67,37,64,37,65,40,65,42,66,44,66,43,69,46,68,46,67,54,69,60,68,61,70,69,68,67,71,69,73,73,73,72,71,74,68,71,66,72,66,75,68,73,71,75,73,76,71,78,72,82,72,81,74,87,74,86,74,87,75,104,78,107,77],
+        [18,80,22,79,17,77,13,78,10,80,18,80],
+        [-87,80,-91,78,-96,80,-92,81,-87,80],
+        [-68,83,-62,82,-77,79,-75,79,-80,77,-78,77,-89,76,-88,78,-85,78,-88,78,-85,79,-87,80,-82,80,-92,82,-68,83],
+        [-27,84,-21,83,-31,82,-12,81,-20,80,-18,80,-20,79,-18,77,-22,77,-20,76,-21,75,-19,74,-24,73,-22,72,-25,72,-22,71,-26,71,-26,70,-22,70,-40,65,-43,63,-43,60,-46,61,-49,61,-54,66,-51,70,-55,70,-54,71,-51,71,-56,72,-55,73,-57,75,-61,76,-69,76,-71,77,-67,77,-73,78,-66,79,-68,80,-60,82,-45,82,-47,83,-43,83,-27,84]];
+      var DEALS = [   // investors, fund, companies: each place is [longitude, latitude]
+        { from: [[54, 24], [11, 60]],    fund: [0, 51],     to: [[-47, -23], [3, 6], [33, 35]] },
+        { from: [[-58, -34], [-79, 44]], fund: [-74, 41],   to: [[-9, 39], [-70, -33], [-99, 19]] },
+        { from: [[18, -34], [47, 25]],   fund: [8, 47],     to: [[18, 59], [-17, 15], [37, -1]] },
+        { from: [[-3, 40], [-74, 5]],    fund: [-47, -23],  to: [[13, -9], [-58, -34], [-60, -3]] },
+        { from: [[25, 60], [54, 24]],    fund: [28, -26],   to: [[37, -1], [13, -9], [-17, 15]] }
+      ];
+      var LIFE = 16, GAP = 4;        // seconds one deal lasts, and seconds between deals
+      var rad = Math.PI / 180, globe = {}, coast = LAND.map(function (flat) {
+        var line = [];
+        for (var i = 0; i < flat.length; i += 2) line.push(unit(flat[i], flat[i + 1]));
+        return line;
+      }), mesh = [];
+      (function () {
+        var a, b, line;
+        for (a = -180; a < 180; a += 15) { for (line = [], b = -80; b <= 80; b += 5) line.push(unit(a, b)); mesh.push(line); }
+        for (b = -75; b <= 75; b += 15) { for (line = [], a = -180; a <= 180; a += 5) line.push(unit(a, b)); mesh.push(line); }
+      })();
+      function unit(lon, lat) { return [Math.cos(lat * rad) * Math.sin(lon * rad), Math.sin(lat * rad), Math.cos(lat * rad) * Math.cos(lon * rad)]; }
+      function place(p, out) {       // turns a point on the globe into a point on the screen
+        var x = p[0] * globe.cos - p[2] * globe.sin, z = p[0] * globe.sin + p[2] * globe.cos;
+        var y = p[1] * globe.tc - z * globe.ts; z = p[1] * globe.ts + z * globe.tc;
+        out = out || []; out[0] = globe.x + x * globe.r; out[1] = globe.y - y * globe.r; out[2] = z;
+        return out;
+      }
+      var P = [], Q = [], names = [];
+      function lines(set, front, alpha, width) {
+        ctx.beginPath();
+        set.forEach(function (line) {
+          place(line[0], P); var px = P[0], py = P[1], pz = P[2], pen = false;
+          for (var i = 1; i < line.length; i++) {
+            place(line[i], Q);
+            if ((pz + Q[2] > 0) === front) { if (!pen) ctx.moveTo(px, py); ctx.lineTo(Q[0], Q[1]); pen = true; } else pen = false;
+            px = Q[0]; py = Q[1]; pz = Q[2];
+          }
+        });
+        ctx.strokeStyle = copper(alpha); ctx.lineWidth = width; ctx.stroke();
+      }
+      // One arc of money between two places: a faint route and a bright head.
+      function flow(a, b, share, alpha) {
+        if (share <= 0) return;
+        var dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2], ang = Math.acos(Math.max(-1, Math.min(1, dot))), N = 36, last = null;
+        alpha *= ease((place(a)[2] + 0.05) / 0.25) * ease((place(b)[2] + 0.05) / 0.25);   // only while both ends are in view
+        if (alpha < 0.02) return;
+        var head = share * 1.25;     // the bright part runs on past the end, leaving the route
+        for (var i = 0; i <= N; i++) {
+          var s = i / N; if (s > Math.min(1, head)) break;
+          var m = Math.sin((1 - s) * ang) / Math.sin(ang), n = Math.sin(s * ang) / Math.sin(ang), up = 1 + 0.15 * ang * Math.sin(Math.PI * s);
+          var q = place([(a[0] * m + b[0] * n) * up, (a[1] * m + b[1] * n) * up, (a[2] * m + b[2] * n) * up]);
+          if (last) {
+            var seen2 = ease((q[2] + 0.15) / 0.35), glow = Math.max(0, 1 - Math.abs(head - s) / 0.3);
+            ctx.beginPath(); ctx.moveTo(last[0], last[1]); ctx.lineTo(q[0], q[1]);
+            ctx.strokeStyle = copper(alpha * seen2 * (0.55 + 0.45 * glow)); ctx.lineWidth = 1.1 + 1.1 * glow; ctx.stroke();
+          }
+          last = q;
+        }
+      }
+      function node(p, kind, alpha, pulse, text, textAlpha) {
+        var q = place(p); alpha *= ease((q[2] - 0.02) / 0.25); if (alpha < 0.02) return;
+        var r = wide ? 4.5 : 3.2;
+        ctx.lineWidth = 1.3; ctx.strokeStyle = copper(alpha); ctx.fillStyle = "#01261A";
+        ctx.beginPath(); ctx.arc(q[0], q[1], kind === "company" ? r * 0.7 : r, 0, 7);
+        if (kind === "company") { ctx.fillStyle = copper(alpha); ctx.fill(); } else { ctx.fill(); ctx.stroke(); }
+        if (kind === "fund") { ctx.beginPath(); ctx.arc(q[0], q[1], r * 2, 0, 7); ctx.stroke(); }
+        if (pulse > 0 && pulse < 1) { ctx.beginPath(); ctx.arc(q[0], q[1], r * (2 + 4 * pulse), 0, 7); ctx.strokeStyle = copper(alpha * (1 - pulse) * 0.7); ctx.stroke(); }
+        if (text && wide) {
+          var left = q[0] + 100 > w;
+          names.push(kind === "fund" ? [text, q[0], q[1] - r * 2 - 14, alpha * textAlpha, "center"]
+                                     : [text, q[0] + (left ? -r - 9 : r + 9), q[1], alpha * textAlpha, left ? "right" : "left"]);
+        }
+      }
+      function draw(ctx, w, h, t) {
+        var turn = (-16 + 24 * Math.sin(t * 0.045)) * rad;     // drifts between the Americas and the Gulf
+        globe.r = wide ? Math.min(area.h * 0.5, (w - area.left) * 0.5) : Math.min(w * 0.4, Math.max(area.h * 0.66, 90));
+        globe.x = wide ? Math.max(area.left + globe.r, w * 0.755) : w - globe.r * 1.04;
+        globe.y = wide ? area.top + area.h * 0.5 : area.bottom - globe.r * 0.72;
+        globe.cos = Math.cos(turn); globe.sin = Math.sin(turn); globe.tc = Math.cos(20 * rad); globe.ts = Math.sin(20 * rad);
+        ctx.clearRect(0, 0, w, h); ctx.lineJoin = "round"; names = [];
+        lines(mesh, false, 0.09, 0.6);
+        lines(mesh, true, 0.24, 0.7);
+        lines(coast, true, 0.46, 0.9);
+        ctx.beginPath(); ctx.arc(globe.x, globe.y, globe.r, 0, 7); ctx.strokeStyle = copper(0.55); ctx.lineWidth = 0.9; ctx.stroke();
+
+        var now = Math.floor(t / GAP);
+        for (var k = now; k > now - LIFE / GAP; k--) {
+          var deal = DEALS[((k % DEALS.length) + DEALS.length) % DEALS.length], age = t - k * GAP;
+          var alpha = ease(age / 1) * ease((LIFE - age) / 3), fund = unit(deal.fund[0], deal.fund[1]);
+          var named = age > 6 && age <= 6 + GAP;               // only one deal is labelled at a time
+          var words = named ? 0.8 * ease((age - 6) / 0.7) * ease((6 + GAP - age) / 0.7) : 0;
+          deal.from.forEach(function (c) { flow(unit(c[0], c[1]), fund, ease((age - 0.8) / 3.6), alpha); });
+          deal.to.forEach(function (c, i) { flow(fund, unit(c[0], c[1]), ease((age - 4.6 - i * 0.5) / 3.6), alpha); });
+          deal.from.forEach(function (c, i) { node(unit(c[0], c[1]), "investor", alpha, 0, i ? "" : "Investors", words); });
+          node(fund, "fund", alpha * ease((age - 2.6) / 1), (age - 4) / 1.6, "Fund", words);
+          deal.to.forEach(function (c, i) { node(unit(c[0], c[1]), "company", alpha * ease((age - 7 - i * 0.5) / 0.8), (age - 7.6 - i * 0.5) / 1.6, i ? "" : "Companies", words); });
+        }
+        names.forEach(function (n) { label(n[0], n[1], n[2], n[3], n[4]); });
+        fade(ctx);
+      }
+
+      function size() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.clientWidth; h = canvas.clientHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (typeof setup === "function") setup();
+        draw(ctx, w, h, t);
+      }
+      function loop(now) {
+        requestAnimationFrame(loop);
+        if (now - last < 32) return;                       // about 30 pictures a second
+        var step = Math.min((now - last) / 1000, 0.1); last = now;
+        if (paused || !seen) return;
+        t += step; draw(ctx, w, h, t);
+      }
+      new ResizeObserver(size).observe(canvas);
+      if (document.fonts) document.fonts.ready.then(size);   // measure again once the fonts arrive
+      size();
+      if (!still) {
+        new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(canvas);
+        requestAnimationFrame(loop);
+      }
+      button.addEventListener("click", function () {
+        paused = !paused;
+        button.setAttribute("aria-pressed", paused);
+        document.documentElement.classList.toggle("is-paused", paused);
+      });
+    })();
+  </script>
+</body>
+</html>
